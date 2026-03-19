@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENAI – Aluno Destaque</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <!-- Chart.js para gráficos interativos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===================== TELA 1: HERO / INICIAL ===================== -->
+  <div id="screen-hero" class="screen active">
+    <header class="header">
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" onclick="showScreen('screen-hero'); return false;">Página inicial</a>
+        <a href="#" class="nav-link" onclick="showScreen('screen-main'); return false;">Serviços</a>
+      </nav>
+      <div class="header-right">
+        <button class="icon-btn" aria-label="Buscar" onclick="toggleSearch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="logo-senai">SENAI</div>
+      </div>
+    </header>
+
+    <div class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="stars-row">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+        <h1 class="hero-title">ALUNO DESTAQUE</h1>
+        <div class="hero-logo-badge">SENAI</div>
+        <p class="hero-subtitle">Reconhecendo a excelência e dedicação dos nossos alunos</p>
+        <button class="btn-login-hero" onclick="showScreen('screen-login')">LOGIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 2: LOGIN ===================== -->
+  <div id="screen-login" class="screen">
+    <header class="header">
+      <nav class="nav-links">
+        <a href="#" class="nav-link" onclick="showScreen('screen-hero'); return false;">Página inicial</a>
+        <a href="#" class="nav-link" onclick="showScreen('screen-main'); return false;">Serviços</a>
+      </nav>
+      <div class="header-right">
+        <button class="icon-btn" aria-label="Buscar" onclick="toggleSearch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="logo-senai">SENAI</div>
+      </div>
+    </header>
+
+    <div class="auth-bg">
+      <div class="auth-overlay"></div>
+      <div class="auth-card">
+        <h2 class="auth-title">Bem-vindo de volta</h2>
+        <p class="auth-subtitle">Acesse sua conta SENAI</p>
+
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" id="login-user" placeholder="Login" class="input-field" />
+        </div>
+
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="login-pass" placeholder="Senha" class="input-field" />
+        </div>
+
+        <div id="login-error" class="error-msg hidden">Usuário ou senha incorretos.</div>
+
+        <button class="btn-primary" onclick="doLogin()">Acessar</button>
+        <a href="#" class="link-secondary" onclick="showScreen('screen-register'); return false;">Registrar-se</a>
+        <a href="#" class="link-back" onclick="showScreen('screen-hero'); return false;">← Voltar ao início</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 3: CADASTRO ===================== -->
+  <div id="screen-register" class="screen">
+    <header class="header">
+      <nav class="nav-links">
+        <a href="#" class="nav-link" onclick="showScreen('screen-hero'); return false;">Página inicial</a>
+        <a href="#" class="nav-link" onclick="showScreen('screen-main'); return false;">Serviços</a>
+      </nav>
+      <div class="header-right">
+        <button class="icon-btn" aria-label="Buscar" onclick="toggleSearch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="logo-senai">SENAI</div>
+      </div>
+    </header>
+
+    <div class="auth-bg register-bg">
+      <div class="auth-overlay"></div>
+      <div class="auth-card">
+        <h2 class="auth-title">Criar Conta</h2>
+        <p class="auth-subtitle">Preencha os dados para se cadastrar</p>
+
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" id="reg-name" placeholder="Nome Completo" class="input-field" />
+        </div>
+
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input type="email" id="reg-email" placeholder="E-mail" class="input-field" />
+        </div>
+
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="reg-pass" placeholder="Criar senha" class="input-field" />
+        </div>
+
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="reg-pass2" placeholder="Confirmar senha" class="input-field" />
+        </div>
+
+        <div id="reg-error" class="error-msg hidden">As senhas não coincidem.</div>
+        <div id="reg-success" class="success-msg hidden">Cadastro realizado! Faça login.</div>
+
+        <button class="btn-primary" onclick="doRegister()">Cadastrar-se</button>
+        <a href="#" class="link-back" onclick="showScreen('screen-login'); return false;">← Voltar ao login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 4: PRINCIPAL (SELEÇÃO DE CURSO) ===================== -->
+  <div id="screen-main" class="screen">
+    <header class="header">
+      <nav class="nav-links">
+        <a href="#" class="nav-link" onclick="showScreen('screen-hero'); return false;">Página inicial</a>
+        <a href="#" class="nav-link active" onclick="showScreen('screen-main'); return false;">Serviços</a>
+      </nav>
+      <div class="header-right">
+        <button class="icon-btn" aria-label="Buscar" onclick="toggleSearch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="logo-senai">SENAI</div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="main-hero">
+        <div class="stars-row">
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+          <span class="star">&#9733;</span>
+        </div>
+        <h1 class="main-title">ALUNO DESTAQUE</h1>
+      </div>
+
+      <div class="course-selector-wrap">
+        <div class="select-wrapper">
+          <select id="course-select" class="course-select" onchange="loadCourse()">
+            <option value="">Opção curso</option>
+            <option value="eletrica">Eletricista Industrial</option>
+            <option value="mecanica">Mecânica de Precisão</option>
+            <option value="informatica">Técnico em Informática</option>
+            <option value="logistica">Logística</option>
+            <option value="costura">Costura Industrial</option>
+          </select>
+          <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+
+      <!-- Painel de resultados (aparece após selecionar curso) -->
+      <div id="results-panel" class="results-panel hidden">
+        <div class="results-header">
+          <h2 id="results-course-name" class="results-title"></h2>
+          <span class="results-badge">Turma 2025</span>
+        </div>
+
+        <!-- Tabela -->
+        <div class="table-wrap">
+          <table class="students-table" id="students-table">
+            <thead>
+              <tr>
+                <th>Aluno</th>
+                <th>Nota</th>
+                <th>Presença</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Gráficos interativos -->
+        <div class="charts-section">
+          <h3 class="charts-title">Visualização Interativa</h3>
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h4 class="chart-label">Notas por Aluno</h4>
+              <canvas id="chart-notas"></canvas>
+            </div>
+            <div class="chart-card">
+              <h4 class="chart-label">Presença por Aluno (%)</h4>
+              <canvas id="chart-presenca"></canvas>
+            </div>
+            <div class="chart-card chart-card-wide">
+              <h4 class="chart-label">Distribuição de Desempenho</h4>
+              <canvas id="chart-distribuicao"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards de estatísticas -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-label">Total de Alunos</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-media">0</div>
+              <div class="stat-label">Média da Turma</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-destaque">—</div>
+              <div class="stat-label">Aluno Destaque</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-aprovados">0</div>
+              <div class="stat-label">Aprovados</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="export-row">
+          <button class="btn-export" onclick="exportCSV()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar CSV
+          </button>
+          <button class="btn-export btn-export-outline" onclick="window.print()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search overlay -->
+  <div id="search-overlay" class="search-overlay hidden">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Buscar aluno ou curso..." class="search-input" oninput="doSearch()" />
+      <button class="search-close" onclick="toggleSearch()">✕</button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+
+  <script src="../static/js/app.js"></script>
+</body>
+</html>
